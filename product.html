@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khazyen - Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* Body */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: white;
+  color: #1f1f1f;
+  line-height: 1.6;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  background: linear-gradient(to bottom, #a6e3a1, #f4fdf4);
+  padding: 15px 10px 10px;
+  min-height: 120px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1px; /* Reduced to 1px */
+}
+
+.header-top img.logo {
+  width: 80px;
+  height: auto;
+  border-radius: 50%;
+  border: 2px solid #2b7a2b;
+  margin-right: 15px;
+  transition: transform 0.3s;
+}
+
+.header-top img.logo:hover {
+  transform: rotate(10deg) scale(1.1);
+}
+
+header h1 {
+  font-size: 28px;
+  color: #1e2496;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+  white-space: normal; /* Changed from nowrap to normal */
+  word-break: break-word; /* Allow breaking long words */
+  text-align: center;
+}
+
+.header-address {
+  font-size: 14px;
+  color: #1f1f1f;
+  margin: 1px 0; /* Reduced gap */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.header-address i {
+  color: #1e2496;
+  font-size: 16px;
+}
+
+.header p.moto {
+  font-size: 16px;
+  font-style: italic;
+  font-family: cursive;
+  color: #022f02;
+  margin: 2px 0 0 0;
+}
+
+/* Navigation - Matched with Index Page */
+nav {
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  flex-wrap: wrap;
+  box-shadow: 2px 2px 5px black;
+  padding: 6px 0; /* Reduced padding */
+}
+
+nav a {
+  text-decoration: none;
+  color: rgb(9, 107, 60);
+  padding: 8px 16px;
+  font-weight: 650;
+  transition: 0.3s;
+  white-space: nowrap;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav a i {
+  font-size: 16px;
+}
+
+nav a:hover {
+  background-color: #a5e3cd;
+  border-radius: 5px;
+}
+
+/* Products Section */
+.home-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 20px;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.image-box {
+  flex: 1;
+  min-width: 280px;
+  max-width: 400px;
+  text-align: center;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.image-box a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.image-box img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.image-box h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e2496;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.image-box h3 i {
+  color: #064b29;
+  font-size: 22px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  color: rgb(9, 107, 60);
+  box-shadow: 0px -2px 10px black;
+  font-size: 14px;
+  margin-top: auto;
+}
+
+/* ======== PERFECT RESPONSIVE DESIGN ======== */
+
+/* 📱 Extra Small Mobile (max-width: 360px) */
+@media (max-width: 360px) {
+  .header {
+    padding: 10px 8px 6px;
+    min-height: 100px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 50px;
+    margin-right: 0;
+    margin-bottom: 5px;
+  }
+
+  header h1 {
+    font-size: 14px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 11px;
+    flex-direction: row;
+    gap: 5px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 12px;
+  }
+
+  .header p.moto {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  nav {
+    padding: 4px 0;
+  }
+  
+  nav a {
+    padding: 6px 4px;
+    font-size: 10px;
+    flex: 1;
+    text-align: center;
+    gap: 4px;
+  }
+  
+  nav a i {
+    font-size: 10px;
+  }
+
+  .home-section {
+    padding: 15px 8px;
+    gap: 20px;
+  }
+
+  .image-box {
+    min-width: 100%;
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .image-box img {
+    height: 220px;
+  }
+
+  .image-box h3 {
+    font-size: 16px;
+    gap: 6px;
+  }
+
+  .image-box h3 i {
+    font-size: 18px;
+  }
+
+  footer {
+    font-size: 10px;
+    padding: 8px;
+  }
+}
+
+/* 📱 Small Mobile (361px to 480px) */
+@media (min-width: 361px) and (max-width: 480px) {
+  .header {
+    padding: 12px 10px 8px;
+    min-height: 110px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 55px;
+    margin-right: 0;
+    margin-bottom: 6px;
+  }
+
+  header h1 {
+    font-size: 16px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 12px;
+    flex-direction: row;
+    gap: 6px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 13px;
+  }
+
+  .header p.moto {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  nav {
+    padding: 5px 0;
+  }
+  
+  nav a {
+    padding: 8px 6px;
+    font-size: 11px;
+    flex: 1;
+    text-align: center;
+    gap: 5px;
+  }
+  
+  nav a i {
+    font-size: 11px;
+  }
+
+  .home-section {
+    padding: 20px 12px;
+    gap: 25px;
+  }
+
+  .image-box {
+    min-width: 100%;
+    max-width: 100%;
+    padding: 18px;
+  }
+
+  .image-box img {
+    height: 240px;
+  }
+
+  .image-box h3 {
+    font-size: 18px;
+    gap: 8px;
+  }
+
+  .image-box h3 i {
+    font-size: 20px;
+  }
+}
+
+/* 📱 Mobile (481px to 600px) */
+@media (min-width: 481px) and (max-width: 600px) {
+  .header {
+    padding: 15px 12px 10px;
+    min-height: 115px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 60px;
+    margin-right: 0;
+    margin-bottom: 6px;
+  }
+
+  header h1 {
+    font-size: 18px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 13px;
+    flex-direction: row;
+    gap: 6px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 14px;
+  }
+
+  .header p.moto {
+    font-size: 14px;
+    margin-top: 2px;
+  }
+
+  nav {
+    padding: 6px 0;
+  }
+  
+  nav a {
+    padding: 10px 8px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  
+  nav a i {
+    font-size: 12px;
+  }
+
+  .home-section {
+    padding: 25px 15px;
+    gap: 30px;
+  }
+
+  .image-box {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .image-box img {
+    height: 260px;
+  }
+
+  .image-box h3 {
+    font-size: 20px;
+  }
+
+  .image-box h3 i {
+    font-size: 22px;
+  }
+}
+
+/* 💻 Small Tablet (601px to 768px) */
+@media (min-width: 601px) and (max-width: 768px) {
+  .header {
+    padding: 18px 15px 12px;
+    min-height: 120px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 65px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 20px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 13px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 14px;
+  }
+
+  .header p.moto {
+    font-size: 15px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 10px 12px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  
+  nav a i {
+    font-size: 13px;
+  }
+
+  .home-section {
+    padding: 30px 20px;
+    gap: 35px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .image-box {
+    min-width: 45%;
+    max-width: 45%;
+  }
+
+  .image-box img {
+    height: 250px;
+  }
+
+  .image-box h3 {
+    font-size: 20px;
+  }
+}
+
+/* 💻 Large Tablet (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .header {
+    padding: 20px 18px 15px;
+    min-height: 125px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 70px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 22px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 14px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 15px;
+  }
+
+  .header p.moto {
+    font-size: 16px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 10px 14px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 14px;
+  }
+
+  .home-section {
+    padding: 35px 25px;
+    gap: 35px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .image-box {
+    min-width: 45%;
+    max-width: 45%;
+  }
+
+  .image-box img {
+    height: 260px;
+  }
+
+  .image-box h3 {
+    font-size: 22px;
+  }
+}
+
+/* 🖥️ Desktop (1025px to 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .header {
+    padding: 22px 20px 15px;
+    min-height: 130px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 80px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 26px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 15px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 16px;
+  }
+
+  .header p.moto {
+    font-size: 17px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 10px 16px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 14px;
+  }
+
+  .home-section {
+    padding: 40px 30px;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .image-box {
+    min-width: 350px;
+    max-width: 350px;
+    padding: 25px;
+  }
+
+  .image-box img {
+    height: 280px;
+  }
+
+  .image-box h3 {
+    font-size: 24px;
+  }
+}
+
+/* 🖥️ Large Desktop (1441px to 1920px) */
+@media (min-width: 1441px) and (max-width: 1920px) {
+  .header {
+    padding: 25px 22px 18px;
+    min-height: 135px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 85px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 28px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 16px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 17px;
+  }
+
+  .header p.moto {
+    font-size: 18px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 12px 18px;
+    font-size: 15px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 15px;
+  }
+
+  .home-section {
+    padding: 50px 40px;
+    gap: 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .image-box {
+    min-width: 380px;
+    max-width: 380px;
+    padding: 30px;
+  }
+
+  .image-box img {
+    height: 300px;
+  }
+
+  .image-box h3 {
+    font-size: 26px;
+  }
+}
+
+/* 🖥️ Extra Large Desktop (min-width: 1921px) */
+@media (min-width: 1921px) {
+  .header {
+    padding: 28px 25px 20px;
+    min-height: 140px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 90px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 30px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 17px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 18px;
+  }
+
+  .header p.moto {
+    font-size: 19px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 14px 20px;
+    font-size: 16px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 16px;
+  }
+
+  .home-section {
+    padding: 60px 50px;
+    gap: 60px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .image-box {
+    min-width: 420px;
+    max-width: 420px;
+    padding: 35px;
+  }
+
+  .image-box img {
+    height: 320px;
+  }
+
+  .image-box h3 {
+    font-size: 28px;
+  }
+}
+
+/* 📐 Landscape Mobile Adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    padding: 6px 10px 4px;
+    min-height: 90px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 40px;
+    margin-right: 10px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 12px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 10px;
+    flex-direction: row;
+    gap: 6px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 11px;
+  }
+
+  .header p.moto {
+    font-size: 11px;
+    margin-top: 1px;
+  }
+
+  nav a {
+    padding: 5px 6px;
+    font-size: 10px;
+    gap: 4px;
+  }
+  
+  nav a i {
+    font-size: 10px;
+  }
+
+  .home-section {
+    padding: 12px 8px;
+    gap: 15px;
+  }
+
+  .image-box {
+    padding: 10px;
+  }
+
+  .image-box img {
+    height: 180px;
+  }
+
+  .image-box h3 {
+    font-size: 16px;
+    gap: 5px;
+  }
+
+  .image-box h3 i {
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-top">
+    <img src="logo.jpeg" alt="Khazyen Logo" class="logo">
+    <h1>KHAYZEN SYSTEM INDIA PRIVATE LIMITED</h1>
+  </div>
+  <p class="header-address"><i class="fas fa-map-marker-alt"></i> Avinashi Road, Coimbatore, Tamil Nadu, India</p>
+  <p class="moto">Clean and Green Environment</p>
+</header>
+
+<!-- Navigation with Icons -->
+<nav>
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+  <a href="product.html"><i class="fas fa-box"></i> Product</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+</nav>
+
+<!-- Products Section -->
+<section class="home-section">
+  <div class="image-box">
+    <a href="bio.html">
+      <img src="nbiodigesters3.jpeg" alt="Biodigester">
+      <h3><i class="fas fa-recycle"></i> BioDigester</h3>
+    </a>
+  </div>
+
+  <div class="image-box">
+    <a href="motor.html">
+      <img src="image1.jpeg" alt="Axial Motor">
+      <h3><i class="fas fa-cogs"></i> Axial Motor</h3>
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 Khazyen. All rights reserved.
+</footer>
+
+</body>
+</html>

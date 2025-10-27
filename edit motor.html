@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axial Motor - Khazyen</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* Body */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  color: #1f1f1f;
+  line-height: 1.6;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header - Reduced Size */
+.header {
+  text-align: center;
+  background: linear-gradient(to bottom, #a6e3a1, #f4fdf4);
+  padding: 12px 10px;
+  min-height: 120px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.header-top img.logo {
+  width: 60px;
+  height: auto;
+  border-radius: 50%;
+  border: 2px solid #2b7a2b;
+  margin-right: 12px;
+  transition: transform 0.3s;
+}
+
+.header-top img.logo:hover {
+  transform: rotate(10deg) scale(1.1);
+}
+
+header h1 {
+  font-size: 20px;
+  color: #1e2496;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+}
+
+.header-address {
+  font-size: 12px;
+  color: #1f1f1f;
+  margin: 2px 0;
+}
+
+.header p.moto {
+  font-size: 14px;
+  font-style: italic;
+  font-family: cursive;
+  color: #022f02;
+  margin: 4px 0 0 0;
+}
+
+/* Navigation - Reduced Size */
+nav {
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  flex-wrap: wrap;
+  box-shadow: 2px 2px 5px black;
+  padding: 6px 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: rgb(9, 107, 60);
+  padding: 8px 15px;
+  font-weight: 650;
+  transition: 0.3s;
+  white-space: nowrap;
+  font-size: 13px;
+  position: relative;
+}
+
+nav a:hover {
+  background-color: #a5e3cd;
+  border-radius: 5px;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: #2b7a2b;
+  transition: all 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 80%;
+  left: 10%;
+}
+
+/* Section */
+section {
+  padding: 30px 20px;
+  max-width: 1200px;
+  margin: auto;
+  flex: 1;
+  position: relative;
+}
+
+/* Title */
+h1.title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #1e2496;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+h1.title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, #1e2496, #2b7a2b);
+  border-radius: 2px;
+}
+
+/* NEW: Enhanced Sidebar with Descriptions */
+.enhanced-sidebar {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  border-radius: 0 15px 15px 0;
+  box-shadow: 3px 3px 15px rgba(0,0,0,0.4);
+  padding: 15px 10px;
+  transition: all 0.3s ease;
+  width: 280px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.enhanced-sidebar:hover {
+  box-shadow: 5px 5px 20px rgba(0,0,0,0.5);
+}
+
+.sidebar-item {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 15px;
+  margin: 8px 0;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  border: 2px solid #2b7a2b;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s ease;
+}
+
+.sidebar-item:hover::before {
+  left: 100%;
+}
+
+.sidebar-item:hover {
+  background: linear-gradient(135deg, #a5e3cd, #d4f5e9);
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  border-color: #064b29;
+}
+
+.sidebar-item.active {
+  background: linear-gradient(135deg, #2b7a2b, #3a9a3a);
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.sidebar-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  margin-right: 12px;
+  color: #2b7a2b;
+  font-size: 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.sidebar-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: #1e2496;
+  flex: 1;
+}
+
+.sidebar-item.active .sidebar-title {
+  color: white;
+}
+
+.sidebar-desc {
+  font-size: 13px;
+  color: #1f1f1f;
+  line-height: 1.4;
+  padding-left: 47px;
+}
+
+.sidebar-item.active .sidebar-desc {
+  color: #e6ffe6;
+}
+
+/* Content Layout */
+.content-wrapper {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 30px;
+  margin-left: 300px;
+}
+
+/* Carousel / Slider */
+.carousel-container {
+  flex: 1;
+  min-width: 320px;
+  max-width: 420px;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.carousel-slide {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  height: 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Text Content */
+.text-content {
+  flex: 1;
+  min-width: 320px;
+  max-width: 500px;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.text-content p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #1f1f1f;
+  margin-bottom: 12px;
+  text-align: justify;
+}
+
+/* Enhanced Dropdown Section */
+.dropdown-section {
+  background: linear-gradient(135deg, #f8fdff, #e6fffa, #f0f8ff);
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  display: none;
+  width: 100%;
+  border-left: 4px solid #2b7a2b;
+  animation: slideDown 0.4s ease-out;
+  margin-left: 300px;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-section.active {
+  display: block;
+}
+
+/* Advantage Items */
+.advantage-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 25px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.advantage-item:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.advantage-icon {
+  flex: 0 0 50px;
+  text-align: center;
+  margin-right: 15px;
+}
+
+.advantage-icon i {
+  font-size: 24px;
+  color: #7d4386;
+  background: white;
+  padding: 10px;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.advantage-content {
+  flex: 1;
+}
+
+.advantage-content h3 {
+  color: #1e2496;
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.advantage-content p {
+  color: #1f1f1f;
+  line-height: 1.6;
+  margin: 0;
+  text-align: left;
+}
+
+/* Table Styles */
+.dropdown-section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.dropdown-section th, .dropdown-section td {
+  border: 1px solid #2b7a2b;
+  padding: 10px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.dropdown-section th {
+  background: linear-gradient(135deg, #c4e3c4, #d4f5e9);
+  color: #064b29;
+  font-weight: 600;
+}
+
+.dropdown-section tr:nth-child(even) {
+  background-color: #f8fdf8;
+}
+
+.dropdown-section tr:hover {
+  background-color: #e8f5e8;
+}
+
+/* Image Style Inside Table */
+.table-img {
+  width: 100%;
+  max-width: 180px;
+  border-radius: 6px;
+  margin: 8px 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Enhanced Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #1a2f1a, #2b7a2b);
+  color: white;
+  box-shadow: 0px -4px 15px rgba(0,0,0,0.3);
+  font-size: 14px;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-social a {
+  color: white;
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.footer-social a:hover {
+  transform: translateY(-2px);
+  color: #a5e3cd;
+}
+
+/* ======== RESPONSIVE DESIGN ======== */
+
+/* 📱 Mobile & Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .enhanced-sidebar {
+    position: relative;
+    top: auto;
+    transform: none;
+    width: 100%;
+    max-height: none;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .sidebar-item {
+    width: 45%;
+    margin: 5px;
+  }
+  
+  .content-wrapper, .dropdown-section {
+    margin-left: 0;
+  }
+}
+
+/* 📱 Small Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+  .enhanced-sidebar {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .sidebar-item {
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .content-wrapper {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .carousel-container {
+    min-width: 100%;
+    height: 250px;
+  }
+  
+  .carousel-slide img {
+    height: 250px;
+  }
+}
+
+/* 📱 Extra Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+  .enhanced-sidebar {
+    padding: 10px 5px;
+  }
+  
+  .sidebar-item {
+    padding: 10px;
+  }
+  
+  .sidebar-header {
+    margin-bottom: 5px;
+  }
+  
+  .sidebar-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    margin-right: 8px;
+  }
+  
+  .sidebar-title {
+    font-size: 14px;
+  }
+  
+  .sidebar-desc {
+    font-size: 12px;
+    padding-left: 38px;
+  }
+  
+  .carousel-container {
+    height: 200px;
+  }
+  
+  .carousel-slide img {
+    height: 200px;
+  }
+  
+  .text-content {
+    padding: 15px;
+  }
+}
+
+/* 📱 Extra Small Mobile (max-width: 360px) */
+@media (max-width: 360px) {
+  .header {
+    padding: 8px 6px;
+    min-height: 100px;
+  }
+
+  .header-top img.logo {
+    width: 45px;
+    margin-right: 8px;
+  }
+
+  header h1 {
+    font-size: 14px;
+  }
+
+  .header-address {
+    font-size: 9px;
+  }
+
+  .header p.moto {
+    font-size: 11px;
+  }
+
+  nav {
+    padding: 4px 0;
+  }
+  
+  nav a {
+    padding: 6px 4px;
+    font-size: 10px;
+    flex: 1;
+    text-align: center;
+  }
+
+  section {
+    padding: 15px 8px;
+  }
+
+  h1.title {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .enhanced-sidebar {
+    padding: 8px 4px;
+  }
+  
+  .sidebar-item {
+    padding: 8px;
+  }
+  
+  .sidebar-icon {
+    width: 25px;
+    height: 25px;
+    font-size: 12px;
+    margin-right: 6px;
+  }
+  
+  .sidebar-title {
+    font-size: 12px;
+  }
+  
+  .sidebar-desc {
+    font-size: 11px;
+    padding-left: 31px;
+  }
+
+  .carousel-container {
+    height: 180px;
+  }
+
+  .carousel-slide img {
+    height: 180px;
+  }
+
+  .text-content {
+    padding: 12px;
+  }
+
+  .text-content p {
+    font-size: 13px;
+  }
+
+  .dropdown-section {
+    padding: 12px;
+  }
+
+  .dropdown-section th, .dropdown-section td {
+    padding: 5px;
+    font-size: 10px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  footer {
+    font-size: 10px;
+    padding: 8px;
+  }
+}
+
+/* 💻 Large Tablet (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .carousel-container {
+    min-width: 350px;
+  }
+}
+
+/* 🖥️ Desktop (1025px to 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  /* No specific changes needed */
+}
+
+/* 🖥️ Large Desktop (min-width: 1441px) */
+@media (min-width: 1441px) {
+  /* No specific changes needed */
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <img src="logo.jpeg" alt="Khayzen Logo" class="logo">
+    <h1>KHAYZEN SYSTEM INDIA PRIVATE LIMITED</h1>
+  </div>
+  <p class="header-address">Avinashi Road, Coimbatore, Tamil Nadu, India</p>
+  <p class="moto">Clean and Green Environment</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="product.html">Product</a>
+  <a href="contact.html">Contact Us</a>
+</nav>
+
+<section>
+  <h1 class="title">Energy Efficient Axial Flux Motor</h1>
+
+  <!-- NEW: Enhanced Sidebar with Descriptions -->
+  <div class="enhanced-sidebar">
+    <div class="sidebar-item active" onclick="showContent('adv')">
+      <div class="sidebar-header">
+        <div class="sidebar-icon">
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="sidebar-title">Key Advantages</div>
+      </div>
+      
+    </div>
+    
+    <div class="sidebar-item" onclick="showContent('compare')">
+      <div class="sidebar-header">
+        <div class="sidebar-icon">
+          <i class="fas fa-chart-bar"></i>
+        </div>
+        <div class="sidebar-title">Performance Comparison</div>
+      </div>
+      
+    </div>
+    
+    <div class="sidebar-item" onclick="showContent('tech')">
+      <div class="sidebar-header">
+        <div class="sidebar-icon">
+          <i class="fas fa-cogs"></i>
+        </div>
+        <div class="sidebar-title">Technology Details</div>
+      </div>
+
+    </div>
+    
+    <div class="sidebar-item" onclick="showContent('applications')">
+      <div class="sidebar-header">
+        <div class="sidebar-icon">
+          <i class="fas fa-industry"></i>
+        </div>
+        <div class="sidebar-title">Applications</div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Content Area -->
+  <div class="content-area">
+    <div class="content-wrapper">
+      <div class="carousel-container">
+        <div class="carousel-slide" id="carousel">
+          <img src="motor5.jpeg" alt="Axial Motor 5">
+          <img src="motor1.jpeg" alt="Axial Motor 1">
+          <img src="motor2.jpeg" alt="Axial Motor 2">
+          <img src="motor3.jpeg" alt="Axial Motor 3">
+          <img src="motor4.jpeg" alt="Axial Motor 4">
+        </div>
+      </div>
+
+      <div class="text-content">
+        <p>This motor is a brushless, permanent magnet synchronous motor with a multi-layered printed circuit board embedded with copper-etched conductors in a stator, that works in conjunction with permanent magnets in the rotor with Axial Flux and Air gap.</p>
+        <p>The state-of-the-art motor technology is patented. High-tech edge computing makes use of printed circuit board manufacturing to print stators for coreless axial flux machines. This approach fundamentally changes how motors are designed and manufactured.</p>
+      </div>
+    </div>
+
+    <!-- Dropdown Sections -->
+    <div id="adv" class="dropdown-section active">
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-volume-mute"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>Low Noise</h3>
+          <p>Electromagnetic and Acoustic Noise Correctly controlled, Machines eliminate harmonics from leads (electromagnetic) and winding structures (acoustic)</p>
+        </div>
+      </div>
+
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>Sustainability</h3>
+          <p>Increased efficiency, decreased materials and decreased weight contribute greatly to sustainability initiatives as well as its emphasis on cost-effectiveness.</p>
+        </div>
+      </div>
+
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>Increased Durability</h3>
+          <p>Durability & Halt (High Accelerated Life Test) Motors exceed the durability of existing technologies</p>
+        </div>
+      </div>
+
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-fan"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>Cooling</h3>
+          <p>Effective Thermal Features Patented thermal management are major focus of our design</p>
+        </div>
+      </div>
+
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-weight"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>Ultra-Thin & Lightweight</h3>
+          <p>Motors integrated with Technology are lightweight and axially thin.</p>
+        </div>
+      </div>
+
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-cogs"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>Optimized Design</h3>
+          <p>Design Features and Cycle Time Print Stator, PCB stator design and optimization software, reduces design cycle time and improves design flexibility</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="compare" class="dropdown-section">
+      <table>
+        <tr>
+          <th colspan="3">1.0 HP Axial Flux Monoblock Pump</th>
+          <th colspan="3">1.0 HP Conventional Monoblock Pump</th>
+        </tr>
+        <!-- Image Row -->
+        <tr>
+          <td colspan="3"><img src="biodigester.jpeg" alt="Axial Flux Pump" class="table-img"></td>
+          <td colspan="3"><img src="pump.png" alt="Conventional Pump" class="table-img"></td>
+        </tr>
+        <tr>
+          <th>HEAD (M)</th><th>Amps</th><th>LPM</th>
+          <th>HEAD (M)</th><th>Amps</th><th>LPM</th>
+        </tr>
+        <tr><td>15</td><td>2.85</td><td>150</td><td>6</td><td>7.95</td><td>160</td></tr>
+        <tr><td>18</td><td>2.40</td><td>140</td><td>12</td><td>7.80</td><td>141</td></tr>
+        <tr><td>24</td><td>2.10</td><td>108</td><td>18</td><td>7.00</td><td>117</td></tr>
+        <tr><td>30</td><td>1.70</td><td>100</td><td>24</td><td>6.25</td><td>73</td></tr>
+        <tr><td>50</td><td>1.68</td><td>-</td><td>30</td><td>5.60</td><td>-</td></tr>
+      </table>
+    </div>
+    
+    <div id="tech" class="dropdown-section">
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-microchip"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>PCB Stator Technology</h3>
+          <p>Our motors utilize printed circuit board (PCB) stators with copper-etched conductors, eliminating traditional wound copper wires. This innovative approach reduces weight, increases efficiency, and allows for more precise manufacturing.</p>
+        </div>
+      </div>
+      
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-magnet"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>Axial Flux Design</h3>
+          <p>The axial flux configuration creates a more compact motor with superior power density compared to traditional radial flux designs. This results in higher torque-to-weight ratios and better thermal performance.</p>
+        </div>
+      </div>
+      
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>Coreless Construction</h3>
+          <p>By eliminating the iron core in the stator, we've removed cogging torque and reduced electromagnetic losses, resulting in smoother operation and higher efficiency across a wider speed range.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div id="applications" class="dropdown-section">
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-tint"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>Pumping Systems</h3>
+          <p>Ideal for monoblock pumps, submersible pumps, and circulation systems where energy efficiency and compact size are critical.</p>
+        </div>
+      </div>
+      
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-wind"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>HVAC Systems</h3>
+          <p>Perfect for fans, blowers, and compressors in heating, ventilation, and air conditioning applications where quiet operation and energy savings matter.</p>
+        </div>
+      </div>
+      
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-car"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>Electric Vehicles</h3>
+          <p>Used in traction motors, power steering systems, and auxiliary drives where high power density and efficiency are essential.</p>
+        </div>
+      </div>
+      
+      <div class="advantage-item">
+        <div class="advantage-icon">
+          <i class="fas fa-industry"></i>
+        </div>
+        <div class="advantage-content">
+          <h3>Industrial Automation</h3>
+          <p>Suitable for conveyor systems, robotics, and precision manufacturing equipment requiring high torque and precise control.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div>&copy; 2025 Khazyen. All rights reserved.</div>
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- CAROUSEL ---------- */
+const carousel = document.getElementById("carousel");
+let index = 0;
+const totalImages = carousel.children.length;
+setInterval(() => {
+  index = (index + 1) % totalImages;
+  carousel.style.transform = `translateX(${-index * 100}%)`;
+}, 3000);
+
+/* ---------- NAVIGATION TOGGLE ---------- */
+function showContent(id) {
+  // Hide all sections
+  const sections = document.querySelectorAll('.dropdown-section');
+  sections.forEach(sec => {
+    sec.classList.remove('active');
+  });
+  
+  // Show selected section
+  document.getElementById(id).classList.add('active');
+  
+  // Update active nav item
+  const sidebarItems = document.querySelectorAll('.sidebar-item');
+  sidebarItems.forEach(item => {
+    item.classList.remove('active');
+  });
+  
+  // Find and activate the clicked item
+  sidebarItems.forEach(item => {
+    if (item.getAttribute('onclick') === `showContent('${id}')`) {
+      item.classList.add('active');
+    }
+  });
+  
+  // Smooth scroll to the content
+  const contentArea = document.querySelector('.content-area');
+  const contentOffset = contentArea.offsetTop - 100;
+  
+  window.scrollTo({ 
+    top: contentOffset, 
+    behavior: 'smooth' 
+  });
+}
+
+// Initialize with Advantages visible
+document.addEventListener('DOMContentLoaded', function() {
+  showContent('adv');
+});
+</script>
+
+</body>
+</html>

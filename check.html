@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bio-Digester - Khazyen</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  /* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* Body */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  color: #1f1f1f;
+  line-height: 1.6;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header - Improved Spacing */
+.header {
+  text-align: center;
+  background: linear-gradient(to bottom, #a6e3a1, #f4fdf4);
+  padding: 15px 10px 10px;
+  min-height: 120px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1px; /* Reduced gap */
+}
+
+.header-top img.logo {
+  width: 80px;
+  height: auto;
+  border-radius: 50%;
+  border: 2px solid #2b7a2b;
+  margin-right: 15px;
+  transition: transform 0.3s;
+}
+
+.header-top img.logo:hover {
+  transform: rotate(10deg) scale(1.1);
+}
+
+header h1 {
+  font-size: 28px;
+  color: #1e2496;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+  white-space: normal; /* Changed from nowrap to normal */
+  word-break: break-word; /* Allow breaking long words */
+  text-align: center;
+}
+
+.header-address {
+  font-size: 14px;
+  color: #1f1f1f;
+  margin: 1px 0; /* Reduced gap */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.header-address i {
+  color: #1e2496;
+  font-size: 16px;
+}
+
+.header p.moto {
+  font-size: 16px;
+  font-style: italic;
+  font-family: cursive;
+  color: #022f02;
+  margin: 2px 0 0 0;
+}
+
+/* Navigation - Reduced Size */
+nav {
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  flex-wrap: wrap;
+  box-shadow: 2px 2px 5px black;
+  padding: 6px 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: rgb(9, 107, 60);
+  padding: 8px 16px;
+  font-weight: 650;
+  transition: 0.3s;
+  white-space: nowrap;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav a i {
+  font-size: 16px;
+}
+
+nav a:hover {
+  background-color: #a5e3cd;
+  border-radius: 5px;
+}
+
+/* Section */
+section {
+  padding: 30px 20px;
+  max-width: 1200px;
+  margin: auto;
+  flex: 1;
+}
+
+/* Title */
+h1.title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #1e2496;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Content Layout */
+.content-wrapper {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+/* Carousel / Slider */
+.carousel-container {
+  flex: 1;
+  min-width: 320px;
+  max-width: 420px;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.carousel-slide {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  height: 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Text Content */
+.text-content {
+  flex: 1;
+  min-width: 320px;
+  max-width: 500px;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.text-content p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #1f1f1f;
+  text-align: justify;
+}
+
+/* Section Headings */
+.section-heading {
+  text-align: center;
+  font-size: 24px;
+  margin: 40px 0 20px;
+  color: #1e2496;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.section-heading i {
+  color: #2b7a2b;
+}
+
+/* Content Sections */
+.content-section {
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  margin-top: 15px;
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content-section ul {
+  margin-left: 20px;
+  list-style-type: none;
+  line-height: 1.8;
+}
+
+.content-section li {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.content-section li i {
+  color: #2b7a2b;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.content-section p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #1f1f1f;
+  margin-bottom: 12px;
+}
+
+.content-section img {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.content-section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.content-section th, .content-section td {
+  border: 1px solid #2b7a2b;
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.content-section th {
+  background-color: #c4e3c4;
+}
+
+/* Advantages Image Section - Fully Responsive */
+.advantages-image-section {
+  margin: 40px auto;
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+}
+
+.advantages-image-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.advantages-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.advantages-image:hover {
+  transform: scale(1.02);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 12px;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  color: rgb(9, 107, 60);
+  box-shadow: 0px -2px 10px black;
+  font-size: 12px;
+  margin-top: auto;
+}
+
+/* ======== PERFECT RESPONSIVE DESIGN ======== */
+
+/* 📱 Extra Small Mobile (max-width: 360px) */
+@media (max-width: 360px) {
+  .header {
+    padding: 10px 8px 6px;
+    min-height: 100px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 50px;
+    margin-right: 0;
+    margin-bottom: 5px;
+  }
+
+  header h1 {
+    font-size: 14px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 11px;
+    flex-direction: row;
+    gap: 5px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 12px;
+  }
+
+  .header p.moto {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  nav {
+    padding: 4px 0;
+  }
+  
+  nav a {
+    padding: 6px 4px;
+    font-size: 10px;
+    flex: 1;
+    text-align: center;
+    gap: 4px;
+  }
+  
+  nav a i {
+    font-size: 10px;
+  }
+
+  section {
+    padding: 15px 8px;
+  }
+
+  h1.title {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .content-wrapper {
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .carousel-container {
+    min-width: 100%;
+    max-width: 100%;
+    height: 200px;
+  }
+
+  .carousel-slide img {
+    height: 200px;
+  }
+
+  .text-content {
+    min-width: 100%;
+    max-width: 100%;
+    padding: 12px;
+  }
+
+  .text-content p {
+    font-size: 13px;
+  }
+
+  .section-heading {
+    font-size: 18px;
+    margin: 25px 0 15px;
+  }
+
+  .content-section {
+    padding: 12px;
+    margin-top: 12px;
+  }
+
+  .content-section th, .content-section td {
+    padding: 5px;
+    font-size: 10px;
+  }
+
+  .advantages-image-section {
+    margin: 20px auto;
+  }
+
+  footer {
+    font-size: 10px;
+    padding: 8px;
+  }
+}
+
+/* 📱 Small Mobile (361px to 480px) */
+@media (min-width: 361px) and (max-width: 480px) {
+  .header {
+    padding: 12px 10px 8px;
+    min-height: 110px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 55px;
+    margin-right: 0;
+    margin-bottom: 6px;
+  }
+
+  header h1 {
+    font-size: 16px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 12px;
+    flex-direction: row;
+    gap: 6px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 13px;
+  }
+
+  .header p.moto {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  nav {
+    padding: 5px 0;
+  }
+  
+  nav a {
+    padding: 8px 6px;
+    font-size: 11px;
+    flex: 1;
+    text-align: center;
+    gap: 5px;
+  }
+  
+  nav a i {
+    font-size: 11px;
+  }
+
+  section {
+    padding: 20px 12px;
+  }
+
+  h1.title {
+    font-size: 20px;
+  }
+
+  .content-wrapper {
+    gap: 20px;
+  }
+
+  .carousel-container {
+    min-width: 100%;
+    max-width: 100%;
+    height: 220px;
+  }
+
+  .carousel-slide img {
+    height: 220px;
+  }
+
+  .text-content {
+    min-width: 100%;
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .section-heading {
+    font-size: 20px;
+    margin: 30px 0 18px;
+  }
+
+  .content-section th, .content-section td {
+    padding: 6px;
+    font-size: 11px;
+  }
+}
+
+/* 📱 Mobile (481px to 600px) */
+@media (min-width: 481px) and (max-width: 600px) {
+  .header {
+    padding: 15px 12px 10px;
+    min-height: 115px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 60px;
+    margin-right: 0;
+    margin-bottom: 6px;
+  }
+
+  header h1 {
+    font-size: 18px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 13px;
+    flex-direction: row;
+    gap: 6px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 14px;
+  }
+
+  .header p.moto {
+    font-size: 14px;
+    margin-top: 2px;
+  }
+
+  nav {
+    padding: 6px 0;
+  }
+  
+  nav a {
+    padding: 10px 8px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  
+  nav a i {
+    font-size: 12px;
+  }
+
+  section {
+    padding: 25px 15px;
+  }
+
+  h1.title {
+    font-size: 22px;
+  }
+
+  .content-wrapper {
+    gap: 25px;
+  }
+
+  .carousel-container {
+    min-width: 100%;
+    max-width: 100%;
+    height: 240px;
+  }
+
+  .carousel-slide img {
+    height: 240px;
+  }
+
+  .text-content {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .section-heading {
+    font-size: 22px;
+    margin: 35px 0 20px;
+  }
+}
+
+/* 💻 Small Tablet (601px to 768px) */
+@media (min-width: 601px) and (max-width: 768px) {
+  .header {
+    padding: 18px 15px 12px;
+    min-height: 120px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 65px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 20px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 13px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 14px;
+  }
+
+  .header p.moto {
+    font-size: 15px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 10px 12px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  
+  nav a i {
+    font-size: 13px;
+  }
+
+  section {
+    padding: 30px 20px;
+  }
+
+  h1.title {
+    font-size: 24px;
+  }
+
+  .content-wrapper {
+    gap: 30px;
+  }
+
+  .carousel-container {
+    min-width: 100%;
+    max-width: 100%;
+    height: 260px;
+  }
+
+  .carousel-slide img {
+    height: 260px;
+  }
+
+  .text-content {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .section-heading {
+    font-size: 24px;
+    margin: 40px 0 25px;
+  }
+}
+
+/* 💻 Large Tablet (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .header {
+    padding: 20px 18px 15px;
+    min-height: 125px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 70px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 22px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 14px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 15px;
+  }
+
+  .header p.moto {
+    font-size: 16px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 10px 14px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 14px;
+  }
+
+  section {
+    padding: 35px 25px;
+  }
+
+  h1.title {
+    font-size: 26px;
+  }
+
+  .content-wrapper {
+    gap: 35px;
+  }
+
+  .carousel-container {
+    min-width: 380px;
+    max-width: 380px;
+    height: 280px;
+  }
+
+  .carousel-slide img {
+    height: 280px;
+  }
+
+  .text-content {
+    min-width: 380px;
+    max-width: 380px;
+  }
+
+  .section-heading {
+    font-size: 26px;
+    margin: 45px 0 25px;
+  }
+}
+
+/* 🖥️ Desktop (1025px to 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .header {
+    padding: 22px 20px 15px;
+    min-height: 130px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 80px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 26px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 15px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 16px;
+  }
+
+  .header p.moto {
+    font-size: 17px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 10px 16px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 14px;
+  }
+
+  section {
+    padding: 40px 30px;
+  }
+
+  h1.title {
+    font-size: 28px;
+  }
+
+  .carousel-container {
+    min-width: 400px;
+    max-width: 400px;
+    height: 300px;
+  }
+
+  .carousel-slide img {
+    height: 300px;
+  }
+
+  .text-content {
+    min-width: 400px;
+    max-width: 400px;
+    padding: 25px;
+  }
+
+  .text-content p {
+    font-size: 16px;
+  }
+
+  .section-heading {
+    font-size: 28px;
+    margin: 50px 0 25px;
+  }
+}
+
+/* 🖥️ Large Desktop (1441px to 1920px) */
+@media (min-width: 1441px) and (max-width: 1920px) {
+  .header {
+    padding: 25px 22px 18px;
+    min-height: 135px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 85px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 28px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 16px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 17px;
+  }
+
+  .header p.moto {
+    font-size: 18px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 12px 18px;
+    font-size: 15px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 15px;
+  }
+
+  section {
+    padding: 50px 40px;
+  }
+
+  h1.title {
+    font-size: 30px;
+  }
+
+  .carousel-container {
+    min-width: 420px;
+    max-width: 420px;
+    height: 320px;
+  }
+
+  .carousel-slide img {
+    height: 320px;
+  }
+
+  .text-content {
+    min-width: 420px;
+    max-width: 420px;
+    padding: 30px;
+  }
+
+  .text-content p {
+    font-size: 17px;
+  }
+
+  .section-heading {
+    font-size: 30px;
+    margin: 55px 0 30px;
+  }
+}
+
+/* 🖥️ Extra Large Desktop (min-width: 1921px) */
+@media (min-width: 1921px) {
+  .header {
+    padding: 28px 25px 20px;
+    min-height: 140px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 90px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 30px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 17px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 18px;
+  }
+
+  .header p.moto {
+    font-size: 19px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 14px 20px;
+    font-size: 16px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 16px;
+  }
+
+  section {
+    padding: 60px 50px;
+    max-width: 1400px;
+  }
+
+  h1.title {
+    font-size: 32px;
+  }
+
+  .carousel-container {
+    min-width: 450px;
+    max-width: 450px;
+    height: 340px;
+  }
+
+  .carousel-slide img {
+    height: 340px;
+  }
+
+  .text-content {
+    min-width: 450px;
+    max-width: 450px;
+    padding: 35px;
+  }
+
+  .text-content p {
+    font-size: 18px;
+  }
+
+  .section-heading {
+    font-size: 32px;
+    margin: 60px 0 30px;
+  }
+}
+
+/* 📐 Landscape Mobile Adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    padding: 6px 10px 4px;
+    min-height: 90px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px; /* Reduced to 1px */
+  }
+
+  .header-top img.logo {
+    width: 40px;
+    margin-right: 10px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 12px;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px; /* Reduced to 1px */
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 10px;
+    flex-direction: row;
+    gap: 6px;
+    margin-bottom: 1px; /* Reduced to 1px */
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 11px;
+  }
+
+  .header p.moto {
+    font-size: 11px;
+    margin-top: 1px;
+  }
+
+  nav a {
+    padding: 5px 6px;
+    font-size: 10px;
+    gap: 4px;
+  }
+  
+  nav a i {
+    font-size: 10px;
+  }
+
+  section {
+    padding: 12px 8px;
+  }
+
+  .content-wrapper {
+    gap: 15px;
+  }
+
+  .carousel-container {
+    height: 180px;
+  }
+
+  .carousel-slide img {
+    height: 180px;
+  }
+
+  .text-content {
+    padding: 10px;
+  }
+
+  .section-heading {
+    font-size: 16px;
+    margin: 20px 0 12px;
+  }
+
+  .content-section {
+    padding: 10px;
+    margin-top: 12px;
+  }
+
+  .content-section th, .content-section td {
+    padding: 4px;
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-top">
+    <img src="logo.jpeg" alt="Khazyen Logo" class="logo">
+    <h1>KHAYZEN SYSTEM INDIA PRIVATE LIMITED</h1>
+  </div>
+  <p class="header-address"><i class="fas fa-map-marker-alt"></i> Avinashi Road, Coimbatore, Tamil Nadu, India</p>
+  <p class="moto">Clean and Green Environment</p>
+</header>
+
+<!-- Navigation -->
+<nav>
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+  <a href="product.html"><i class="fas fa-industry"></i> Product</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+</nav>
+
+<!-- Bio-Digester Section -->
+<section>
+  <h1 class="title">Bio-Digester</h1>
+
+  <div class="content-wrapper">
+    <div class="carousel-container">
+      <div class="carousel-slide" id="carousel">
+        <img src="biodigester.jpeg" alt="Bio-Digester 1">
+        <img src="biodigester1.jpeg" alt="Bio-Digester 2">
+        <img src="biodigester2.jpeg" alt="Bio-Digester 3">
+      </div>
+    </div>
+
+    <div class="text-content">
+      <p><i class="fas fa-recycle" style="color: #2b7a2b; margin-right: 8px;"></i> Our technology creates an ideal environment for micro-organisms to efficiently degrade organic municipal waste into rich compost quickly. We employ advanced bio-remediation techniques using carefully selected micro-organisms suitable for decomposing organic compounds in MSW. This ensures fast, eco-friendly, and scientifically managed waste conversion.</p>
+    </div>
+  </div>
+
+  <!-- ---------- DIAGRAM SECTION ---------- -->
+  <h2 class="section-heading"><i class="fas fa-project-diagram"></i> Diagram</h2>
+  <div class="content-section">
+    <p><i class="fas fa-info-circle" style="color: #2b7a2b; margin-right: 8px;"></i> Below is the schematic of our Bio-Digester unit.</p>
+    <img src="diag.jpg" alt="Diagram" style="width:100%; border-radius:12px;">
+  </div>
+
+  <!-- ---------- PROCESS FLOW SECTION ---------- -->
+  <h2 class="section-heading"><i class="fas fa-sitemap"></i> Process Flow</h2>
+  <div class="content-section">
+    <img src="processflow.jpg" alt="Process Flow" style="width:100%; border-radius:12px;">
+  </div>
+
+  <!-- ---------- FEATURES SECTION ---------- -->
+  <h2 class="section-heading"><i class="fas fa-star"></i> Features</h2>
+  <div class="content-section">
+    <ul>
+      <li><i class="fas fa-check"></i> Anaerobic treatment for rapid degradation</li>
+      <li><i class="fas fa-check"></i> Use of regenerative microorganisms</li>
+      <li><i class="fas fa-check"></i> Indigenously developed – <b>Make in India</b></li>
+      <li><i class="fas fa-check"></i> Produces 500–600 kg compost</li>
+      <li><i class="fas fa-check"></i> Fully enclosed & eco-friendly</li>
+      <li><i class="fas fa-check"></i> Vacuumized Rapid Fermentation System</li>
+      <li><i class="fas fa-check"></i> Robust design, minimal space</li>
+      <li><i class="fas fa-check"></i> Low labor & user-friendly</li>
+      <li><i class="fas fa-check"></i> 3–4 hour cyclic processing</li>
+      <li><i class="fas fa-check"></i> Low cost & minimal maintenance</li>
+    </ul>
+  </div>
+
+  <!-- ---------- OUR ANALYSIS SECTION ---------- -->
+  <h2 class="section-heading"><i class="fas fa-chart-bar"></i> Our Analysis</h2>
+  <div class="content-section">
+    <img src="analysis.png" style="width:100%; border-radius:12px;">
+    <ul>
+      <li><i class="fas fa-exclamation-circle"></i> Lack of scientific technology for Municipal Solid Waste treatment</li>
+      <li><i class="fas fa-exclamation-circle"></i> Rapid urbanization increasing waste generation</li>
+      <li><i class="fas fa-exclamation-circle"></i> High logistics costs for collection & transport</li>
+      <li><i class="fas fa-exclamation-circle"></i> Municipal bodies spend Rs. 500–1500 per ton for logistics</li>
+      <li><i class="fas fa-exclamation-circle"></i> 1,50,847 TPD as per CPCB report (2020–21)</li>
+      <li><i class="fas fa-exclamation-circle"></i> 65 million tons annually</li>
+      <li><i class="fas fa-exclamation-circle"></i> Average waste generation: 0.894 kg/capita/day in India</li>
+      <li><i class="fas fa-exclamation-circle"></i> Estimated projections: 165 MT by 2030 (CPCB)</li>
+    </ul>
+  </div>
+
+  <!-- ---------- STATE-WISE DATA SECTION ---------- -->
+  <h2 class="section-heading"><i class="fas fa-map"></i> State-wise Data</h2>
+  <div class="content-section">
+    <p><b><i class="fas fa-database"></i> Overall Waste Generation, Collection & Treatment:</b></p>
+    <img src="data.png">
+    <ul>
+      <li><i class="fas fa-trash"></i> Waste Generation: 1,43,449 TPD (2014-15)</li>
+      <li><i class="fas fa-trash"></i> 1,70,000 TPD (62 million tons annually)</li>
+      <li><i class="fas fa-city"></i> Metros & big cities collect 70-90% of MSW</li>
+      <li><i class="fas fa-city"></i> Smaller cities & towns <50%</li>
+      <li><i class="fas fa-recycle"></i> Only 68% of generated waste collected; 28% treated</li>
+      <li><i class="fas fa-recycle"></i> Only 10% of collected waste receives treatment</li>
+    </ul>
+  </div>
+
+  <!-- ---------- ADVANTAGES SECTION ---------- -->
+  <h2 class="section-heading"><i class="fas fa-check-circle"></i> Advantages</h2>
+  <div class="advantages-image-section">
+    <div class="advantages-image-container">
+      <img src="adv.png" alt="Advantages of Bio-Digester" class="advantages-image">
+    </div>
+  </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+  <p><i class="fas fa-copyright"></i> 2025 Khazyen. All rights reserved.</p>
+</footer>
+
+<!-- Script -->
+<script>
+/* Carousel */
+const carousel = document.getElementById("carousel");
+let index = 0;
+setInterval(() => {
+  index = (index + 1) % carousel.children.length;
+  carousel.style.transform = `translateX(${-index * 100}%)`;
+}, 3000);
+</script>
+
+</body>
+</html>

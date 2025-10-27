@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axial Motor - Khazyen</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* Body */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: white;
+  line-height: 1.6;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header - Improved Spacing */
+.header {
+  text-align: center;
+  background: linear-gradient(to bottom, #a6e3a1, #f4fdf4);
+  padding: 15px 10px 10px;
+  min-height: 120px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1px; /* Reduced gap */
+}
+
+.header-top img.logo {
+  width: 80px;
+  height: auto;
+  border-radius: 50%;
+  border: 2px solid #2b7a2b;
+  margin-right: 15px;
+  transition: transform 0.3s;
+}
+
+.header-top img.logo:hover {
+  transform: rotate(10deg) scale(1.1);
+}
+
+header h1 {
+  font-size: 28px;
+  color: #1e2496;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+  white-space: normal; /* Changed from nowrap to normal */
+  word-break: break-word; /* Allow breaking long words */
+  text-align: center;
+}
+
+.header-address {
+  font-size: 14px;
+  color: #1f1f1f;
+  margin: 1px 0; /* Reduced gap */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.header-address i {
+  color: #1e2496;
+  font-size: 16px;
+}
+
+.header p.moto {
+  font-size: 16px;
+  font-style: italic;
+  font-family: cursive;
+  color: #022f02;
+  margin: 2px 0 0 0;
+}
+
+/* Navigation - Improved with Icons */
+nav {
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  flex-wrap: wrap;
+  box-shadow: 2px 2px 5px black;
+  padding: 6px 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: rgb(9, 107, 60);
+  padding: 8px 16px;
+  font-weight: 650;
+  transition: 0.3s;
+  white-space: nowrap;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav a i {
+  font-size: 16px;
+}
+
+nav a:hover {
+  background-color: #a5e3cd;
+  border-radius: 5px;
+}
+
+/* Section */
+section {
+  padding: 20px 15px; /* Reduced padding */
+  max-width: 1200px;
+  margin: auto;
+  flex: 1;
+}
+
+/* Title */
+h1.title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 25px; /* Reduced margin */
+  color: #1e2496;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Content Layout */
+.content-wrapper {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px; /* Reduced gap */
+  margin-bottom: 25px; /* Reduced margin */
+}
+
+/* Carousel / Slider - Optimized Height */
+.carousel-container {
+  flex: 1;
+  min-width: 300px; /* Reduced min-width */
+  max-width: 380px; /* Reduced max-width */
+  height: 320px; /* Optimized height */
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  position: relative;
+  margin: 0 auto; /* Center the carousel */
+}
+
+.carousel-slide {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  height: 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 320px; /* Optimized height */
+  object-fit: cover; /* Changed back to cover for better appearance */
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Text Content */
+.text-content {
+  flex: 1;
+  min-width: 300px; /* Reduced min-width */
+  max-width: 480px; /* Adjusted max-width */
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.text-content p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #1f1f1f;
+  margin-bottom: 12px;
+  text-align: justify;
+}
+
+/* Section Headings */
+.section-heading {
+  text-align: center;
+  font-size: 24px;
+  margin: 30px 0 20px;
+  color: #1e2496;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.section-heading i {
+  color: #7d4386;
+}
+
+/* Content Sections */
+.content-section {
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  border-radius: 10px;
+  padding: 18px; /* Slightly reduced padding */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  margin-top: 15px;
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Advantage Items */
+.advantage-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px; /* Reduced margin */
+  padding: 12px; /* Reduced padding */
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.advantage-item:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.advantage-icon {
+  flex: 0 0 45px; /* Slightly reduced */
+  text-align: center;
+  margin-right: 12px; /* Reduced margin */
+}
+
+.advantage-icon i {
+  font-size: 22px; /* Slightly reduced */
+  color: #7d4386;
+  background: white;
+  padding: 8px; /* Reduced padding */
+  border-radius: 50%;
+  width: 40px; /* Reduced size */
+  height: 40px; /* Reduced size */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.advantage-content {
+  flex: 1;
+}
+
+.advantage-content h3 {
+  color: #1e2496;
+  margin-bottom: 6px; /* Reduced margin */
+  font-size: 17px; /* Slightly reduced */
+  font-weight: 600;
+}
+
+.advantage-content p {
+  color: #1f1f1f;
+  line-height: 1.6;
+  margin: 0;
+  text-align: left;
+  font-size: 14px; /* Slightly reduced */
+}
+
+/* Table Styles */
+.content-section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px; /* Reduced margin */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.content-section th, .content-section td {
+  border: 1px solid #054305;
+  padding: 8px; /* Reduced padding */
+  text-align: center;
+  font-size: 13px;
+}
+
+.content-section th {
+  background-color: #c4e3c4;
+  font-weight: 600;
+}
+
+/* Image Style Inside Table */
+.table-img {
+  width: 100%;
+  max-width: 160px; /* Reduced max-width */
+  border-radius: 6px;
+  margin: 6px 0; /* Reduced margin */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 10px; /* Reduced padding */
+  background: linear-gradient(135deg, #aa8fae, #e6fffa, #86693d);
+  color: rgb(9, 107, 60);
+  box-shadow: 0px -2px 10px black;
+  font-size: 12px;
+  margin-top: auto;
+}
+
+/* ======== PERFECT RESPONSIVE DESIGN ======== */
+
+/* 📱 Extra Small Mobile (max-width: 360px) */
+@media (max-width: 360px) {
+  .header {
+    padding: 10px 8px 6px;
+    min-height: 100px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    margin-bottom: 1px;
+  }
+
+  .header-top img.logo {
+    width: 50px;
+    margin-right: 0;
+    margin-bottom: 5px;
+  }
+
+  header h1 {
+    font-size: 14px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px;
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 11px;
+    flex-direction: row;
+    gap: 5px;
+    margin-bottom: 1px;
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 12px;
+  }
+
+  .header p.moto {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  nav {
+    padding: 4px 0;
+  }
+  
+  nav a {
+    padding: 6px 4px;
+    font-size: 10px;
+    flex: 1;
+    text-align: center;
+    gap: 4px;
+  }
+  
+  nav a i {
+    font-size: 10px;
+  }
+
+  section {
+    padding: 12px 8px; /* Further reduced padding */
+  }
+
+  h1.title {
+    font-size: 18px;
+    margin-bottom: 15px; /* Further reduced margin */
+  }
+
+  .content-wrapper {
+    gap: 12px; /* Further reduced gap */
+    margin-bottom: 15px; /* Further reduced margin */
+  }
+
+  .carousel-container {
+    min-width: 100%;
+    max-width: 100%;
+    height: 220px; /* Further optimized for mobile */
+  }
+
+  .carousel-slide img {
+    height: 220px; /* Further optimized for mobile */
+  }
+
+  .text-content {
+    min-width: 100%;
+    max-width: 100%;
+    padding: 12px;
+  }
+
+  .text-content p {
+    font-size: 13px;
+  }
+
+  .section-heading {
+    font-size: 18px;
+    margin: 20px 0 15px;
+  }
+
+  .content-section {
+    padding: 10px; /* Further reduced padding */
+    margin-top: 10px; /* Further reduced margin */
+  }
+
+  .advantage-item {
+    margin-bottom: 15px;
+    padding: 10px;
+  }
+
+  .advantage-icon {
+    flex: 0 0 35px;
+    margin-right: 10px;
+  }
+
+  .advantage-icon i {
+    font-size: 18px;
+    width: 35px;
+    height: 35px;
+  }
+
+  .advantage-content h3 {
+    font-size: 15px;
+  }
+
+  .advantage-content p {
+    font-size: 13px;
+  }
+
+  .content-section th, .content-section td {
+    padding: 4px; /* Further reduced padding */
+    font-size: 10px;
+  }
+
+  .table-img {
+    max-width: 90px; /* Further reduced max-width */
+  }
+
+  footer {
+    font-size: 10px;
+    padding: 6px; /* Further reduced padding */
+  }
+}
+
+/* 📱 Small Mobile (361px to 480px) */
+@media (min-width: 361px) and (max-width: 480px) {
+  .header {
+    padding: 12px 10px 8px;
+    min-height: 110px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    margin-bottom: 1px;
+  }
+
+  .header-top img.logo {
+    width: 55px;
+    margin-right: 0;
+    margin-bottom: 6px;
+  }
+
+  header h1 {
+    font-size: 16px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px;
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 12px;
+    flex-direction: row;
+    gap: 6px;
+    margin-bottom: 1px;
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 13px;
+  }
+
+  .header p.moto {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  nav {
+    padding: 5px 0;
+  }
+  
+  nav a {
+    padding: 8px 6px;
+    font-size: 11px;
+    flex: 1;
+    text-align: center;
+    gap: 5px;
+  }
+  
+  nav a i {
+    font-size: 11px;
+  }
+
+  section {
+    padding: 15px 10px; /* Adjusted padding */
+  }
+
+  h1.title {
+    font-size: 20px;
+  }
+
+  .content-wrapper {
+    gap: 15px; /* Adjusted gap */
+  }
+
+  .carousel-container {
+    min-width: 100%;
+    max-width: 100%;
+    height: 280px; /* Adjusted height */
+  }
+
+  .carousel-slide img {
+    height: 280px; /* Adjusted height */
+  }
+
+  .text-content {
+    min-width: 100%;
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .section-heading {
+    font-size: 20px;
+    margin: 25px 0 18px;
+  }
+
+  .content-section th, .content-section td {
+    padding: 5px; /* Adjusted padding */
+    font-size: 11px;
+  }
+}
+
+/* 📱 Mobile (481px to 600px) */
+@media (min-width: 481px) and (max-width: 600px) {
+  .header {
+    padding: 15px 12px 10px;
+    min-height: 115px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    margin-bottom: 1px;
+  }
+
+  .header-top img.logo {
+    width: 60px;
+    margin-right: 0;
+    margin-bottom: 6px;
+  }
+
+  header h1 {
+    font-size: 18px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px;
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 13px;
+    flex-direction: row;
+    gap: 6px;
+    margin-bottom: 1px;
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 14px;
+  }
+
+  .header p.moto {
+    font-size: 14px;
+    margin-top: 2px;
+  }
+
+  nav {
+    padding: 6px 0;
+  }
+  
+  nav a {
+    padding: 10px 8px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  
+  nav a i {
+    font-size: 12px;
+  }
+
+  section {
+    padding: 20px 12px; /* Adjusted padding */
+  }
+
+  h1.title {
+    font-size: 22px;
+  }
+
+  .content-wrapper {
+    gap: 20px; /* Adjusted gap */
+  }
+
+  .carousel-container {
+    min-width: 100%;
+    max-width: 100%;
+    height: 260px; /* Adjusted height */
+  }
+
+  .carousel-slide img {
+    height: 260px; /* Adjusted height */
+  }
+
+  .text-content {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .section-heading {
+    font-size: 22px;
+  }
+}
+
+/* 💻 Small Tablet (601px to 768px) */
+@media (min-width: 601px) and (max-width: 768px) {
+  .header {
+    padding: 18px 15px 12px;
+    min-height: 120px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px;
+  }
+
+  .header-top img.logo {
+    width: 65px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 20px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px;
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 13px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px;
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 14px;
+  }
+
+  .header p.moto {
+    font-size: 15px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 10px 12px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  
+  nav a i {
+    font-size: 13px;
+  }
+
+  section {
+    padding: 25px 15px; /* Adjusted padding */
+  }
+
+  h1.title {
+    font-size: 24px;
+  }
+
+  .content-wrapper {
+    gap: 25px; /* Adjusted gap */
+  }
+
+  .carousel-container {
+    min-width: 100%;
+    max-width: 100%;
+    height: 280px; /* Adjusted height */
+  }
+
+  .carousel-slide img {
+    height: 280px; /* Adjusted height */
+  }
+
+  .text-content {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .section-heading {
+    font-size: 24px;
+  }
+}
+
+/* 💻 Large Tablet (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .header {
+    padding: 20px 18px 15px;
+    min-height: 125px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px;
+  }
+
+  .header-top img.logo {
+    width: 70px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 22px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px;
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 14px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px;
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 15px;
+  }
+
+  .header p.moto {
+    font-size: 16px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 10px 14px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 14px;
+  }
+
+  section {
+    padding: 30px 20px; /* Adjusted padding */
+  }
+
+  h1.title {
+    font-size: 26px;
+  }
+
+  .content-wrapper {
+    gap: 30px; /* Adjusted gap */
+  }
+
+  .carousel-container {
+    min-width: 350px; /* Adjusted min-width */
+    max-width: 350px; /* Adjusted max-width */
+    height: 300px; /* Adjusted height */
+  }
+
+  .carousel-slide img {
+    height: 300px; /* Adjusted height */
+  }
+
+  .text-content {
+    min-width: 350px; /* Adjusted min-width */
+    max-width: 350px; /* Adjusted max-width */
+  }
+
+  .section-heading {
+    font-size: 26px;
+  }
+}
+
+/* 🖥️ Desktop (1025px to 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .header {
+    padding: 22px 20px 15px;
+    min-height: 130px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px;
+  }
+
+  .header-top img.logo {
+    width: 80px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 26px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px;
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 15px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px;
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 16px;
+  }
+
+  .header p.moto {
+    font-size: 17px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 10px 16px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 14px;
+  }
+
+  section {
+    padding: 35px 25px; /* Adjusted padding */
+  }
+
+  h1.title {
+    font-size: 28px;
+  }
+
+  .carousel-container {
+    min-width: 360px; /* Adjusted min-width */
+    max-width: 360px; /* Adjusted max-width */
+    height: 320px; /* Adjusted height */
+  }
+
+  .carousel-slide img {
+    height: 320px; /* Adjusted height */
+  }
+
+  .text-content {
+    min-width: 360px; /* Adjusted min-width */
+    max-width: 360px; /* Adjusted max-width */
+    padding: 20px;
+  }
+
+  .text-content p {
+    font-size: 15px;
+  }
+
+  .section-heading {
+    font-size: 28px;
+  }
+}
+
+/* 🖥️ Large Desktop (1441px to 1920px) */
+@media (min-width: 1441px) and (max-width: 1920px) {
+  .header {
+    padding: 25px 22px 18px;
+    min-height: 135px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px;
+  }
+
+  .header-top img.logo {
+    width: 85px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 28px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px;
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 16px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px;
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 17px;
+  }
+
+  .header p.moto {
+    font-size: 18px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 12px 18px;
+    font-size: 15px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 15px;
+  }
+
+  section {
+    padding: 40px 30px; /* Adjusted padding */
+  }
+
+  h1.title {
+    font-size: 30px;
+  }
+
+  .carousel-container {
+    min-width: 380px; /* Adjusted min-width */
+    max-width: 380px; /* Adjusted max-width */
+    height: 340px; /* Adjusted height */
+  }
+
+  .carousel-slide img {
+    height: 340px; /* Adjusted height */
+  }
+
+  .text-content {
+    min-width: 380px; /* Adjusted min-width */
+    max-width: 380px; /* Adjusted max-width */
+    padding: 25px;
+  }
+
+  .text-content p {
+    font-size: 16px;
+  }
+
+  .section-heading {
+    font-size: 30px;
+  }
+}
+
+/* 🖥️ Extra Large Desktop (min-width: 1921px) */
+@media (min-width: 1921px) {
+  .header {
+    padding: 28px 25px 20px;
+    min-height: 140px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px;
+  }
+
+  .header-top img.logo {
+    width: 90px;
+    margin-right: 15px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 30px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px;
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 17px;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 1px;
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 18px;
+  }
+
+  .header p.moto {
+    font-size: 19px;
+    margin-top: 2px;
+  }
+
+  nav a {
+    padding: 14px 20px;
+    font-size: 16px;
+    gap: 8px;
+  }
+  
+  nav a i {
+    font-size: 16px;
+  }
+
+  section {
+    padding: 45px 35px; /* Adjusted padding */
+    max-width: 1400px;
+  }
+
+  h1.title {
+    font-size: 32px;
+  }
+
+  .carousel-container {
+    min-width: 400px; /* Adjusted min-width */
+    max-width: 400px; /* Adjusted max-width */
+    height: 360px; /* Adjusted height */
+  }
+
+  .carousel-slide img {
+    height: 360px; /* Adjusted height */
+  }
+
+  .text-content {
+    min-width: 400px; /* Adjusted min-width */
+    max-width: 400px; /* Adjusted max-width */
+    padding: 30px;
+  }
+
+  .text-content p {
+    font-size: 17px;
+  }
+
+  .section-heading {
+    font-size: 32px;
+  }
+}
+
+/* 📐 Landscape Mobile Adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    padding: 6px 10px 4px;
+    min-height: 90px;
+  }
+
+  .header-top {
+    flex-direction: row;
+    margin-bottom: 1px;
+  }
+
+  .header-top img.logo {
+    width: 40px;
+    margin-right: 10px;
+    margin-bottom: 0;
+  }
+
+  header h1 {
+    font-size: 12px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1px;
+    max-width: 100%;
+  }
+
+  .header-address {
+    font-size: 10px;
+    flex-direction: row;
+    gap: 6px;
+    margin-bottom: 1px;
+    justify-content: center;
+  }
+
+  .header-address i {
+    font-size: 11px;
+  }
+
+  .header p.moto {
+    font-size: 11px;
+    margin-top: 1px;
+  }
+
+  nav a {
+    padding: 5px 6px;
+    font-size: 10px;
+    gap: 4px;
+  }
+  
+  nav a i {
+    font-size: 10px;
+  }
+
+  section {
+    padding: 10px 6px; /* Further reduced padding */
+  }
+
+  .content-wrapper {
+    gap: 12px; /* Further reduced gap */
+  }
+
+  .carousel-container {
+    height: 180px; /* Further optimized for landscape */
+  }
+
+  .carousel-slide img {
+    height: 180px; /* Further optimized for landscape */
+  }
+
+  .text-content {
+    padding: 8px; /* Further reduced padding */
+  }
+
+  .section-heading {
+    font-size: 16px;
+    margin: 15px 0 10px;
+  }
+
+  .content-section {
+    padding: 8px;
+    margin-top: 10px;
+  }
+
+  .advantage-item {
+    margin-bottom: 10px;
+    padding: 8px;
+  }
+
+  .advantage-icon {
+    flex: 0 0 30px;
+    margin-right: 8px;
+  }
+
+  .advantage-icon i {
+    font-size: 16px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .advantage-content h3 {
+    font-size: 14px;
+  }
+
+  .advantage-content p {
+    font-size: 12px;
+  }
+
+  .content-section th, .content-section td {
+    padding: 3px; /* Further reduced padding */
+    font-size: 9px; /* Further reduced font */
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <img src="logo.jpeg" alt="Khayzen Logo" class="logo">
+    <h1>KHAYZEN SYSTEM INDIA PRIVATE LIMITED</h1>
+  </div>
+  <p class="header-address"><i class="fas fa-map-marker-alt"></i> Avinashi Road, Coimbatore, Tamil Nadu, India</p>
+  <p class="moto">Clean and Green Environment</p>
+</header>
+
+<nav>
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+  <a href="product.html"><i class="fas fa-industry"></i> Product</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+</nav>
+
+<section>
+  <h1 class="title">Energy Efficient Axial Flux Motor</h1>
+
+  <div class="content-wrapper">
+    <div class="carousel-container">
+      <div class="carousel-slide" id="carousel">
+        <img src="newm1.jpeg" alt="Axial Motor 1">
+        <img src="nm2.png" alt="Axial Motor 2">
+        <img src="image2.jpeg" alt="Axial Motor 3">
+      </div>
+    </div>
+
+    <div class="text-content">
+      <p>This motor is a brushless, permanent magnet synchronous motor with a multi-layered printed circuit board embedded with copper-etched conductors in a stator, that works in conjunction with permanent magnets in the rotor with Axial Flux and Air gap.</p>
+      <p>The state-of-the-art motor technology is patented. High-tech edge computing makes use of printed circuit board manufacturing to print stators for coreless axial flux machines. This approach fundamentally changes how motors are designed and manufactured.</p>
+    </div>
+  </div>
+
+  <!-- ---------- ADVANTAGES SECTION ---------- -->
+  <h2 class="section-heading"><i class="fas fa-star"></i> Advantages</h2>
+  <div class="content-section">
+    <!-- Advantages with Icons -->
+    <div class="advantage-item">
+      <div class="advantage-icon">
+        <i class="fas fa-arrows-alt"></i>
+      </div>
+      <div class="advantage-content">
+        <h3>Smaller Footprint</h3>
+        <p>Smaller footprint than existing motor technology</p>
+      </div>
+    </div>
+
+    <div class="advantage-item">
+      <div class="advantage-icon">
+        <i class="fas fa-volume-mute"></i>
+      </div>
+      <div class="advantage-content">
+        <h3>Reduced Noise</h3>
+        <p>Reduced noise due to elimination of winding structure</p>
+      </div>
+    </div>
+
+    <div class="advantage-item">
+      <div class="advantage-icon">
+        <i class="fas fa-cogs"></i>
+      </div>
+      <div class="advantage-content">
+        <h3>Simplified Manufacturing</h3>
+        <p>Eliminates need for iron lamination and wire winding</p>
+      </div>
+    </div>
+
+    <div class="advantage-item">
+      <div class="advantage-icon">
+        <i class="fas fa-ban"></i>
+      </div>
+      <div class="advantage-content">
+        <h3>No Cogging</h3>
+        <p>No steel in stator eliminates cogging (vibration)</p>
+      </div>
+    </div>
+
+    <div class="advantage-item">
+      <div class="advantage-icon">
+        <i class="fas fa-weight-hanging"></i>
+      </div>
+      <div class="advantage-content">
+        <h3>Lightweight Design</h3>
+        <p>Motors weigh 70% less and need 80% less raw materials</p>
+      </div>
+    </div>
+
+    <div class="advantage-item">
+      <div class="advantage-icon">
+        <i class="fas fa-tachometer-alt"></i>
+      </div>
+      <div class="advantage-content">
+        <h3>High Torque</h3>
+        <p>Produces more torque with less than half the mass</p>
+      </div>
+    </div>
+
+    <div class="advantage-item">
+      <div class="advantage-icon">
+        <i class="fas fa-bolt"></i>
+      </div>
+      <div class="advantage-content">
+        <h3>Energy Efficient</h3>
+        <p>Energy efficiency between 87% to 90%</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- COMPARISON SECTION ---------- -->
+  <h2 class="section-heading"><i class="fas fa-balance-scale"></i> Comparison</h2>
+  <div class="content-section">
+    <table>
+      <tr>
+        <th colspan="3">1.0 HP Axial Flux Monoblock Pump</th>
+        <th colspan="3">1.0 HP Conventional Monoblock Pump</th>
+      </tr>
+      <!-- Image Row -->
+      <tr>
+        <td colspan="3"><img src="biodigester.jpeg" alt="Axial Flux Pump" class="table-img"></td>
+        <td colspan="3"><img src="pump.png" alt="Conventional Pump" class="table-img"></td>
+      </tr>
+      <tr>
+        <th>HEAD (M)</th><th>Amps</th><th>LPM</th>
+        <th>HEAD (M)</th><th>Amps</th><th>LPM</th>
+      </tr>
+      <tr><td>15</td><td>2.85</td><td>150</td><td>6</td><td>7.95</td><td>160</td></tr>
+      <tr><td>18</td><td>2.40</td><td>140</td><td>12</td><td>7.80</td><td>141</td></tr>
+      <tr><td>24</td><td>2.10</td><td>108</td><td>18</td><td>7.00</td><td>117</td></tr>
+      <tr><td>30</td><td>1.70</td><td>100</td><td>24</td><td>6.25</td><td>73</td></tr>
+      <tr><td>50</td><td>1.68</td><td>-</td><td>30</td><td>5.60</td><td>-</td></tr>
+    </table>
+  </div>
+
+</section>
+
+<footer>
+  <p><i class="fas fa-copyright"></i> 2025 Khazyen. All rights reserved.</p>
+</footer>
+
+<script>
+/* ---------- CAROUSEL ---------- */
+const carousel = document.getElementById("carousel");
+let index = 0;
+const totalImages = carousel.children.length;
+setInterval(() => {
+  index = (index + 1) % totalImages;
+  carousel.style.transform = `translateX(${-index * 100}%)`;
+}, 3000);
+</script>
+
+</body>
+</html>
